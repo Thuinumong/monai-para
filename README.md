@@ -1,83 +1,83 @@
 # Poschim Monai Para Marma Jubo Somaj
 
-A responsive PWA starter for the community accounts and member-management system. The supplied logo is included in `assets/logo.webp`.
+Responsive local-first community management app prototype for Website, installable PWA, Android and iOS wrapper.
 
-## What is included
+## Included features in this build
+- Two-column colorful home dashboard cards.
+- Mobile browser Back button and keyboard Enter submission.
+- Local offline storage using browser LocalStorage; app shell caching using Service Worker.
+- Login/Sign up demo flow; demo roles for Main Admin, Sub-admin and Member.
+- Admin navigation: Dashboard, Members, Notice, Events, Collections, Dues & Extra, Expenses, Reports, Settings.
+- Members: Boys/Girls, four groups (Most Senior, Senior, Junior, Others), add/edit and group transfer without deleting history.
+- Event fees: fixed fee per gender/group plus individual member fee override.
+- Collections: dues and extra preview before accepting payment; receipt printing.
+- Notices, expenses, reports, CSV export, JSON backup/restore.
+- Member dashboard hides other people's collection activity; profile shows own dues, extra and transaction history.
+- Member directory exposes names and addresses; events and public notices visible to members.
+- Five-main-admin cap in demo role manager; sub-admin record ownership checks in demo UI.
+- Original logo plus transparent logo, app icons, PWA/maskable icons, favicon, Apple touch icon and splash art.
 
-- Responsive home screen with two-column colorful feature cards (mobile and desktop).
-- Separate admin/member navigation, profile screen, notices, events, member groups, collections, dues, expenses and reports UI.
-- PWA manifest and service worker shell cache for installing the website and opening the app shell offline.
-- Capacitor configuration and dependencies for Android/iOS wrapper projects.
-- Supabase SQL schema with Row Level Security policies for roles and private transaction history.
-- Demo mode stores data in this browser only. It is useful for checking the interface, not for real community records.
+## Important implementation status
+This package is a **local-first functional prototype**, not yet a production financial system:
+- Local demo accounts and browser storage are not secure authentication and do not sync across devices.
+- Google Login button needs Supabase Auth + Google OAuth credentials.
+- Cross-device Auto Sync and conflict-safe offline queue need a connected Supabase data adapter; this build does not claim those are active.
+- Frontend role checks are not a security boundary. The SQL RLS schema is a foundation and must be tested/audited before real financial data.
+- Sub-admin ownership checks are demonstrated in the local UI; enforce the same rules with RLS in production.
+- Android/iOS platform projects are generated using Capacitor commands; this ZIP does not contain signed APK/AAB/IPA. iOS release requires macOS + Xcode.
+- Member sign-up to member record linking, admin invitation flow and password reset require cloud auth configuration.
 
-## Important status / limitations
+Do not use Local Demo Mode for actual money collection records.
 
-This ZIP is a **starter build**, not a production-ready accounting system yet. The UI and database design are a foundation. The current browser demo uses local storage; the Supabase sign-in and Google OAuth UI can be enabled after configuration, but the current CRUD screens do not yet push offline edits into Supabase automatically. Do not use Demo Mode for real financial records or treat it as cross-device sync. The SQL policies are a starting security layer and must be tested with real accounts before launch.
-
-A production release still needs: finish Supabase CRUD + offline mutation queue/conflict handling, member self-registration/profile linking, admin role assignment screen, event group fee calculation and member transfers with audit trail, validation/testing, privacy policy/contact details, and platform store signing/release.
-
-## 1. Run the website locally
-
-You need Node.js 20+.
-
+## Run on PC
+Install Node.js 20+ and run:
 ```bash
 npm install
 npm run start
 ```
+Open the local URL printed in terminal. For GitHub Pages, upload all files and folders in this package to the repository root, then enable Pages from `main` / root.
 
-Open the local URL printed by `serve`. You can also publish the folder to GitHub Pages, Netlify or another static host. For PWA service worker support, use HTTPS (localhost is also supported).
-
-## 2. Configure Supabase (required for real accounts)
-
-1. Create a Supabase project.
-2. In Authentication > Providers, enable Email and Google. Configure the Google OAuth Client ID/Secret in Supabase and add your deployed URL to the allowed redirect URLs.
-3. Run `sql/schema.sql` in the Supabase SQL Editor.
-4. Sign up the five intended Main Admin accounts through the app after configuring the credentials.
-5. In Supabase SQL Editor, find their UUIDs in `Authentication > Users` and set the five profiles to `main_admin` using the commented bootstrap statement at the bottom of `sql/schema.sql`. Do not give main-admin access to anyone else.
-6. In `index.html`, replace `YOUR_SUPABASE_URL` and `YOUR_SUPABASE_ANON_KEY` with the project's Project URL and anon/public key. Never put the `service_role` key in frontend code or GitHub.
-7. Create/assign member records and connect each member's auth profile to `profiles.member_id`. Only a Main Admin should assign roles. Sub-admin roles must be assigned by Main Admins.
-
-**Security note:** RLS policies protect transaction rows so a member can read their own transaction history while admins can read all. Signed-in users can read the public member directory (name/address), events, notices and expenses as requested. Test policies using separate Main Admin, Sub-admin and Member accounts before importing actual data.
-
-## 3. Android build
-
-Install Node.js and Android Studio. In the project folder:
-
+## Android
 ```bash
 npm install
 npx cap add android
 npx cap sync android
 npx cap open android
 ```
+Build APK/AAB using Android Studio.
 
-Build an APK/AAB from Android Studio. For later web changes run `npx cap sync android` again.
-
-## 4. iOS build
-
-iOS packaging requires macOS and Xcode:
-
+## iOS (macOS only)
 ```bash
 npm install
 npx cap add ios
 npx cap sync ios
 npx cap open ios
 ```
+Archive and sign with Xcode and an Apple Developer account.
 
-You cannot create/sign a final iOS App Store build on Windows alone.
+## Supabase preparation
+1. Create a Supabase project.
+2. Enable Email provider and Google provider in Authentication.
+3. Configure Google OAuth client and allowed redirect URLs.
+4. Run `sql/schema.sql` in SQL Editor.
+5. Create five trusted Main Admin accounts and assign `profiles.role='main_admin'` using SQL Editor.
+6. Configure profile/member linking and verify RLS with separate Main Admin, Sub-admin and Member test accounts.
+7. Implement and test cloud data adapter + offline mutation queue before real usage.
+8. Only use the public anon/publishable key in browser; never expose service_role key.
 
-## 5. PC
+## Brand assets
+See `LOGO-AND-ASSETS-BN.md` for every included logo/icon file and exact placement.
 
-The website works in modern desktop browsers. Users can install it as a PWA from Chrome/Edge. A separate Windows `.exe` installer is not included in this starter ZIP.
 
-## Roles and permissions design
+## Android and iOS native builds
 
-- `main_admin`: five designated accounts; all management permissions, role assignment and full financial ledger access.
-- `sub_admin`: can create records and edit/delete only records they created; cannot manage roles or other admins' records.
-- `member`: can view the public member directory, events, notices, expenses and reports; can view only their own transaction history and dues.
+This repository is configured to generate Capacitor native projects in CI. The Android GitHub Actions workflow produces a debug APK for device testing and an AAB. A Play Store-ready signed AAB requires a private upload keystore and the four GitHub Actions secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEY_ALIAS`, `ANDROID_KEYSTORE_PASSWORD`, and `ANDROID_KEY_PASSWORD`. Never commit the keystore.
 
-The SQL policy layer is authoritative; hiding buttons in the UI is not security. Never rely on frontend role checks alone.
+The iOS workflow currently builds an iOS Simulator `.app` for verification. A distributable iPhone IPA/App Store archive must be signed on macOS using an Apple Developer Team, distribution certificate, and provisioning profile in Xcode. This project cannot produce a signed iOS IPA on Windows or Linux.
 
-## Suggested next step
+### Build locally
 
-Before public launch, complete and test the cloud data adapter and offline sync queue against the included SQL schema. For safety, use test data until that work is finished.
+- Android: install Node.js 22, JDK 21 and Android Studio/SDK; run `npm install`, `npx cap add android`, `npx cap sync android`, then `npx cap open android`. In Android Studio choose **Build > Generate Signed Bundle / APK**.
+- iOS: on a Mac with Xcode, run `npm install`, `npx cap add ios`, `npx cap sync ios`, `npx cap open ios`; set the Team and Bundle Identifier under Signing & Capabilities, then use **Product > Archive**.
+
+**Important:** the app's existing authentication and data layer is still local-demo storage. Native packaging does not by itself enable secure multi-user cloud login, shared database sync, or production financial records. Configure and test Supabase Auth/Database/Row Level Security and backup before using this app for real community collections.

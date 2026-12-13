@@ -1,6 +1,5 @@
 node_modules/
+android/
+ios/
 .DS_Store
-android/.gradle/
-android/build/
-ios/Pods/
-.env
+*.log

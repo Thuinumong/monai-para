@@ -1,23 +1,32 @@
 {
   "name": "poschim-monai-para-jubo-somaj",
-  "version": "2.0.0",
+  "version": "1.0.0",
   "private": true,
-  "description": "Cross-platform community management PWA with Capacitor wrapper",
   "scripts": {
     "start": "npx serve .",
     "android:add": "npx cap add android",
+    "android:sync": "npx cap sync android",
+    "android:open": "npx cap open android",
     "ios:add": "npx cap add ios",
-    "sync": "npx cap sync",
-    "android": "npx cap open android",
-    "ios": "npx cap open ios"
+    "ios:sync": "npx cap sync ios",
+    "ios:open": "npx cap open ios",
+    "assets:generate": "npx capacitor-assets generate --android --ios",
+    "native:prepare": "npm install && npx cap add android && npx cap add ios && npx cap sync",
+    "android:debug": "npx cap sync android && cd android && ./gradlew assembleDebug",
+    "android:release": "npx cap sync android && cd android && ./gradlew bundleRelease",
+    "ios:prepare": "npx cap sync ios"
   },
   "dependencies": {
-    "@capacitor/android": "^7.4.3",
-    "@capacitor/ios": "^7.4.3",
-    "@capacitor/core": "^7.4.3"
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/ios": "^6.2.0",
+    "@capacitor/app": "^6.0.2",
+    "@capacitor/status-bar": "^6.0.2",
+    "@capacitor/splash-screen": "^6.0.2"
   },
   "devDependencies": {
-    "@capacitor/cli": "^7.4.3",
+    "@capacitor/assets": "^3.0.5",
     "serve": "^14.2.4"
   }
 }
