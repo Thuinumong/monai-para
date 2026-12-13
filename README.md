@@ -81,3 +81,12 @@ The iOS workflow currently builds an iOS Simulator `.app` for verification. A di
 - iOS: on a Mac with Xcode, run `npm install`, `npx cap add ios`, `npx cap sync ios`, `npx cap open ios`; set the Team and Bundle Identifier under Signing & Capabilities, then use **Product > Archive**.
 
 **Important:** the app's existing authentication and data layer is still local-demo storage. Native packaging does not by itself enable secure multi-user cloud login, shared database sync, or production financial records. Configure and test Supabase Auth/Database/Row Level Security and backup before using this app for real community collections.
+
+## Native build workflows
+
+The repository includes GitHub Actions workflows under `.github/workflows/`:
+- `android-build.yml`: Android APK and AAB artifacts.
+- `windows-pc-build.yml`: Windows PC EXE installer and portable EXE.
+- `ios-build.yml`: iOS Simulator app artifact. A signed iPhone IPA requires Apple signing credentials and provisioning.
+
+Keep the hidden `.github` directory when uploading/pushing the repository. See `BUILD-FILES-BN.md` and `.github/workflows/README-BN.md` for Bangla instructions.

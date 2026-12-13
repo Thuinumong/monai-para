@@ -14,7 +14,10 @@
     "native:prepare": "npm install && npx cap add android && npx cap add ios && npx cap sync",
     "android:debug": "npx cap sync android && cd android && ./gradlew assembleDebug",
     "android:release": "npx cap sync android && cd android && ./gradlew bundleRelease",
-    "ios:prepare": "npx cap sync ios"
+    "ios:prepare": "npx cap sync ios",
+    "pc:start": "electron .",
+    "pc:build": "electron-builder --win nsis portable",
+    "pc:build:dir": "electron-builder --win dir"
   },
   "dependencies": {
     "@capacitor/android": "^6.2.0",
@@ -27,6 +30,40 @@
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5",
-    "serve": "^14.2.4"
+    "serve": "^14.2.4",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "main": "main.js",
+  "build": {
+    "appId": "org.poschimmonai.jubosomaj",
+    "productName": "Poschim Monai Para Marma Jubo Somaj",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "index.html",
+      "app.js",
+      "styles.css",
+      "main.js",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-Portable.${ext}"
+    }
   }
 }
