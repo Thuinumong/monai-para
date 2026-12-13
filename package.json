@@ -1,0 +1,23 @@
+{
+  "name": "poschim-monai-para-jubo-somaj",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Cross-platform community management PWA with Capacitor wrapper",
+  "scripts": {
+    "start": "npx serve .",
+    "android:add": "npx cap add android",
+    "ios:add": "npx cap add ios",
+    "sync": "npx cap sync",
+    "android": "npx cap open android",
+    "ios": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/ios": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "serve": "^14.2.4"
+  }
+}

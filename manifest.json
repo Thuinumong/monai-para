@@ -1,0 +1,14 @@
+{
+  "name": "Poschim Monai Para Marma Jubo Somaj",
+  "short_name": "Monai Jubo Somaj",
+  "description": "Community management and accounts platform",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f7f5",
+  "theme_color": "#116149",
+  "orientation": "portrait-primary",
+  "icons": [
+    {"src":"assets/logo.webp","sizes":"any","type":"image/webp","purpose":"any maskable"}
+  ]
+}

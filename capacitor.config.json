@@ -1,0 +1,6 @@
+{
+  "appId": "org.poschimmonai.jubosomaj",
+  "appName": "Monai Jubo Somaj",
+  "webDir": ".",
+  "bundledWebRuntime": false
+}
